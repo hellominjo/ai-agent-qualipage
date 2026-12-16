@@ -67,17 +67,16 @@ npm install
 npm run dev
 ```
 
-Backend는 `.env`, Frontend는 `.env.local`에 환경변수를 설정합니다. API 키, Supabase 인증 정보 및 SMTP 비밀번호는 Git에 커밋하지 않습니다.
-
 ## 개발 현황
 
 - [x] 무료 진단 및 AI 상세 리포트
 - [x] PDF 생성, 주문 및 이메일 발송
-- [ ] 운영 환경 통합 테스트 및 보안 검증
-- [ ] Cloud Run 및 Vercel 배포
-- [ ] PayApp 결제 연동
-- [ ] OpenClaw 기반 고객 발굴 자동화
-- [ ] 홈페이지 정기 관리 및 월간 리포트
+- [x] 운영 환경 통합 테스트 및 보안 검증
+- [x] Cloud Run 및 Vercel 배포
+- [x] 홈페이지 정기 관리 및 월간 리포트
+- [ ] 결제 연동
+- [ ] OpenClaw 고객 발굴 자동화
+
 
 ---
 
