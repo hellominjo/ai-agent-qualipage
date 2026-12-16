@@ -214,8 +214,7 @@ export default function PricingPage() {
 
                 <div className="qp-price-amount">
                   <strong>
-                    {product.price.toLocaleString("ko-KR")}
-                    원
+                    {Number(product.price).toLocaleString("ko-KR")}원
                   </strong>
 
                   <span>{product.unit}</span>
