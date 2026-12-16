@@ -34,6 +34,8 @@ app.add_middleware(
         "http://localhost:3000",
         "http://localhost:3001",
         "http://127.0.0.1:3000",
+        "https://ai-qualipage.vercel.app",
+        "https://qualipage.zerofound.io"
     ],
     allow_credentials=False,
     allow_methods=["GET", "POST"],
