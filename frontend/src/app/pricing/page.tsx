@@ -129,9 +129,9 @@ const FAQS = [
       "자동으로 갱신되지 않습니다. 이용 기간이 종료되면 관리 서비스가 자동 종료되며 이용권을 다시 구매하여 연장할 수 있습니다.",
   },
   {
-    question: "오류 수정이나 홈페이지 제작 비용은 어떻게 결정되나요?",
+    question: "오류 수정 및 홈페이지 제작비는 어떻게 결정되나요?",
     answer:
-      "안내된 가격은 기본 시작 가격으로, 신청 내용 확인 후 작업 범위에 따른 최종 견적을 안내해 드립니다.",
+      "안내된 가격은 기본 가격으로, 요청하신 작업 내용 확인 후 작업 범위에 따른 최종 견적을 안내해 드립니다.",
   },
 ];
 
@@ -214,7 +214,7 @@ export default function PricingPage() {
 
                 <div className="qp-price-amount">
                   <strong>
-                    {Number(product.price).toLocaleString("ko-KR")}원
+                    {product.price}원
                   </strong>
 
                   <span>{product.unit}</span>
