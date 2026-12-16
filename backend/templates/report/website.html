@@ -1,0 +1,64 @@
+<div class="diagnostic-bars">
+
+    {% for item in report.categories %}
+
+    <div class="bar-item">
+
+        <div class="bar-heading">
+            <strong>{{ item.name }}</strong>
+            <strong style="color:{{ item.color }}">
+                {% if item.score is not none %}
+                    {{ item.score }}점
+                {% else %}
+                    {{ item.status_label }}
+                {% endif %}
+            </strong>
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill"
+                 style="width:{{ item.score or 0 }}%;
+                        background:{{ item.color }}">
+            </div>
+        </div>
+
+        <p class="caption">{{ item.description }}</p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="improvement-list">
+
+    <h3>주요 개선사항</h3>
+
+    <ul>
+        {% for issue in report.issues[:6] %}
+        <li>{{ issue.title }}</li>
+        {% else %}
+        <li>확인된 주요 개선 항목 없음</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+{% if report.metrics %}
+
+<div class="metric-section">
+
+    <h3>상세 측정 항목</h3>
+
+    {% for item in report.metrics %}
+
+    <div class="metric-row">
+        <span>{{ item.name }}</span>
+        <span>{{ item.value }}</span>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}

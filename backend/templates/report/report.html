@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>AI 상세 분석 리포트</title>
+    <style>{{ css | safe }}</style>
+</head>
+<body>
+
+<!-- 공통 헤더 -->
+<header class="report-header">
+    <div class="brand">QualiPage</div>
+    <div class="report-label">PREMIUM REPORT</div>
+</header>
+
+<!-- 표지 -->
+<section class="cover">
+
+    <div class="cover-label">
+        WEBSITE ANALYTICS REPORT
+    </div>
+
+    <h1>AI 상세 분석 리포트</h1>
+    <p>{{report.url }}</p>
+
+    <p class="cover-description">
+        문제 발견부터 개선 방법까지,<br>
+        더 나은 사이트를 만드는 첫걸음.
+    </p>
+
+    <div class="cover-visual">
+
+        <div class="score-ring"
+             style="--score:{{ report.health_score or 0 }};
+                    --score-color:{{ report.health_color }}">
+
+            <div class="score-inner">
+                <strong>
+                    {{ report.health_score
+                       if report.health_score is not none
+                       else '—' }}
+                </strong>
+                <span>진단 점수</span>
+            </div>
+
+        </div>
+
+        <div class="cover-bars">
+
+            {% for item in report.categories %}
+            <div class="bar-item">
+
+                <div class="bar-heading">
+                    <span>{{ item.name }}</span>
+                    <strong>
+                        {{ item.score
+                           if item.score is not none
+                           else item.status_label }}
+                    </strong>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill"
+                         style="width:{{ item.score or 0 }}%;
+                                background:{{ item.color }}">
+                    </div>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <table class="cover-table">
+        <tr>
+            <th>URL</th>
+            <td>{{ report.url }}</td>
+        </tr>
+        <tr>
+            <th>분석 항목</th>
+            <td>{{ report.audit_type_label }}</td>
+        </tr>
+        <tr>
+            <th>접속 환경</th>
+            <td>{{ report.device | capitalize }}</td>
+        </tr>
+        <tr>
+            <th>분석 일자</th>
+            <td>{{ report.date }}</td>
+        </tr>
+    </table>
+
+</section>
+
+
+<!-- 01. 종합 진단 결과 -->
+<section class="report-section new-page">
+
+    <div class="section-label">01 / EXECUTIVE SUMMARY</div>
+
+    <h2>종합 진단 결과</h2>
+
+    <div class="health-summary">
+
+        <div class="score-ring"
+             style="--score:{{ report.health_score or 0 }};
+                    --score-color:{{ report.health_color }}">
+
+            <div class="score-inner">
+                <strong>
+                    {{ report.health_score
+                       if report.health_score is not none
+                       else '—' }}
+                </strong>
+                <span>
+                    진단 점수{% if report.is_partial %}*{% endif %}
+                </span>
+            </div>
+
+        </div>
+
+        {% if report.health_score is none %}
+        <h3>추가 진단이 필요합니다.</h3>
+        {% elif report.health_score >= 90 %}
+        <h3>전반적으로 웹사이트 상태가 양호합니다.</h3>
+        {% else %}
+        <h3>개선이 필요한 웹사이트입니다.</h3>
+        {% endif %}
+
+        {% if report.is_partial %}
+        <p class="caption">
+            * 측정 완료된 영역을 기준으로 산정한 점수입니다.
+        </p>
+        {% endif %}
+
+    </div>
+
+    <div class="score-grid">
+
+        {% for item in report.categories %}
+
+        <div class="score-card">
+
+            <div class="score-name">{{ item.name }}</div>
+
+            {% if item.score is not none %}
+
+            <div class="score-number"
+                 style="color:{{ item.color }}">
+                {{ item.score }}
+                <small>/ 100</small>
+            </div>
+
+            <div class="progress">
+                <div class="progress-fill"
+                     style="width:{{ item.score }}%;
+                            background:{{ item.color }}">
+                </div>
+            </div>
+
+            {% else %}
+
+            <div class="unmeasured">
+                {{ item.status_label }}
+            </div>
+
+            {% endif %}
+
+            <p class="caption">{{ item.description }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="ai-summary">
+        <h3>AI 종합 분석</h3>
+        <p>{{ report.summary }}</p>
+    </div>
+
+    {% if report.strengths %}
+
+    <h3>주요 강점</h3>
+
+    <ul class="strength-list">
+        {% for item in report.strengths %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+
+    {% endif %}
+
+</section>
+
+
+<!-- 02. 상세 진단 결과 -->
+<section class="report-section new-page">
+
+    <div class="section-label">02 / DIAGNOSTIC RESULTS</div>
+
+    <h2>상세 진단 결과</h2>
+
+    {% if report.audit_type == "website" %}
+        {% include "website.html" %}
+    {% else %}
+        {% include "vibe.html" %}
+    {% endif %}
+
+</section>
+
+
+<!-- 03. 주요 문제 및 해결 방법 -->
+<section class="report-section new-page">
+
+    <div class="section-label">03 / ISSUE ANALYSIS</div>
+
+    <h2>주요 문제 및 해결 방법</h2>
+
+    <div class="priority-summary">
+
+        {% for key, label in [
+            ("P1", "긴급"),
+            ("P2", "우선"),
+            ("P3", "보통")
+        ] %}
+
+        <div>
+            <strong class="priority-text {{ key }}">
+                {{ report.priority_counts[key] }}
+            </strong>
+            <span class="priority {{ key }}">{{ label }}</span>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if report.issues %}
+
+    <table class="issue-table">
+
+        <thead>
+            <tr>
+                <th width="20px">우선순위</th>
+                <th width="200px">주요 개선 항목</th>
+                <th>분석 결과</th>  
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for issue in report.issues %}
+
+            <tr>
+                <td>
+                    <span class="priority {{ issue.priority }}">
+                        {{ issue.priority_label }}
+                    </span>
+                </td>
+                <td><b>{{ issue.title }}</b></td>
+                <td>{{ issue.evidence or '—' }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% for issue in report.issues %}
+
+    <div class="issue-block">
+
+        <div class="issue-heading">
+            <!-- <h3>{{ loop.index }}. {{ issue.title }}</h3> -->            
+            <h3>
+              <span class="priority {{ issue.priority }}">
+                {{ issue.priority_label }}
+              </span><span class="title">{{ loop.index }}. {{ issue.title }}</span>
+            </h3>
+        </div>
+
+        <p>{{ issue.description }}</p>
+
+        {% if issue.user_impact or issue.business_impact %}
+        <p>
+            {{ issue.user_impact or issue.business_impact }}
+        </p>
+        {% endif %}
+
+        <div class="solution">
+
+            <strong>해결 방법</strong>
+
+            {% if issue.solution_steps %}
+
+            <ul>
+                {% for step in issue.solution_steps %}
+                <li>{{ step }}</li>
+                {% endfor %}
+            </ul>
+
+            {% elif issue.solution %}
+
+            <ul>
+                <li>{{ issue.solution }}</li>
+            </ul>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    {% else %}
+
+    <p>현재 진단에서 확인된 주요 개선 항목이 없습니다.</p>
+
+    {% endif %}
+
+</section>
+
+
+<!-- 04. 사용자 경험 개선 제안 -->
+<section class="report-section new-page">
+
+    <div class="section-label">04 / UX IMPROVEMENT</div>
+
+    <h2>사용자 경험 개선 제안</h2>
+
+    {% if report.vision.summary %}
+    <p>{{ report.vision.summary }}</p>
+    {% endif %}
+
+    {% if report.vision_image %}
+
+    <div class="vision-image">
+
+        <div class="browser-address">
+            {{ report.url }}
+        </div>
+
+        <img src="{{ report.vision_image }}"
+             alt="웹사이트 사용자 경험 분석 화면">
+
+    </div>
+
+    {% endif %}
+
+    {% for issue in report.vision_issues %}
+
+    <div class="ux-block">
+        <h3>
+            <span class="ux-number">{{ loop.index }}</span>
+            {{ issue.title }}
+        </h3>
+
+        <p>{{ issue.as_is or issue.evidence }}</p>
+
+        <div class="ux-suggestion">
+            <strong>개선 제안</strong> {{ issue.to_be or issue.solution }}
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <p>추가로 확인된 화면 개선 제안이 없습니다.</p>
+
+    {% endfor %}
+
+    <p class="caption">
+        ※ 화면 개선 위치는 AI 분석을 기반으로 추정한 영역입니다.
+    </p>
+
+</section>
+
+
+<!-- 05. AI 수정 가이드 -->
+<section class="report-section new-page">
+
+    <div class="section-label">05 / AI FIX GUIDE</div>
+
+    <h2>AI 프롬프트 가이드</h2>
+
+    <p>
+        아래 AI 프롬프트를 복사해 ChatGPT, Claude,
+        Cursor 등 AI 도구에 붙여넣기 후 사이트를 개선해 보세요.
+    </p>
+
+    {% for issue in report.issues + report.vision_issues %}
+
+    {% if issue.coding_prompt %}
+
+    <div class="prompt-block">
+
+        <h3>{{ loop.index }}. {{ issue.title }}</h3>
+
+        <div class="prompt-content">
+            {{ issue.coding_prompt }}
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    {% endfor %}
+
+    {% if report.master_prompt.prompt %}
+
+     <div class="master-prompt">
+
+        <h3>AI 개선 통합 프롬프트</h3>
+
+        <div class="prompt-content">
+            {{ report.master_prompt.prompt }}
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- 06. 단계별 개선 로드맵 -->
+<section class="report-section new-page">
+
+    <div class="section-label">06 / IMPROVEMENT ROADMAP</div>
+
+    <h2>단계별 개선 로드맵</h2>
+
+    <p>
+        우선순위에 따라 개선 항목과 목표를 확인하고
+        적용해 보세요.
+    </p>
+
+    {% for key, label, title in [
+        ("P1", "긴급", "우선 개선 항목"),
+        ("P2", "우선", "주요 기능 및 품질 개선"),
+        ("P3", "보통", "사이트 품질 최적화")
+    ] %}
+
+    <div class="roadmap-block">
+
+        <div class="issue-heading">
+            <h3>
+              <span class="priority {{ key }}"> {{ label }}</span>
+                &nbsp; {{ loop.index }}. {{ title }}
+            </h3>          
+        </div>
+
+        <ul class="roadmap-list">
+
+            {% for issue in report.issues
+               if issue.priority == key %}
+
+            <li>
+                {{ issue.title }}
+                {% if issue.solution_steps %}
+                ({{ issue.solution_steps[0] }})
+                {% endif %}
+            </li>
+
+            {% else %}
+
+            <li>해당 우선순위의 개선 항목 없음</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    {% endfor %}
+
+    {% if report.roadmap %}
+
+    <div class="roadmap-block">
+
+        <h3>추가 개선 계획</h3>
+
+        <ul class="roadmap-list">
+            {% for item in report.roadmap %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+    <div class="limitations">
+        
+        <h4>참고사항</h4>
+
+        {% for item in report.limitations %}
+        <p>※ {{ item }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="consulting">
+
+        <h3>웹사이트 개선에 도움이 필요하신가요?</h3>
+
+        <p>
+            사이트 진단부터 개선, 새로운 서비스 구축까지 함께합니다.
+        </p>
+
+        <a href="https://zerofound.studio" target="_blank">
+            https://zerofound.studio
+        </a>
+
+        <p class="caption">Powered by Zerofound Studio</p>
+
+    </div>
+
+</section>
+
+</body>
+</html>

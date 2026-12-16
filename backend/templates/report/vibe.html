@@ -1,0 +1,32 @@
+{% include "website.html" %}
+
+{% if report.is_partial %}
+
+<div class="measurement-notice">
+
+    <strong>추가 확인이 필요한 항목</strong>
+
+    <ul>
+
+        {% for item in report.categories %}
+
+        {% if item.score is none %}
+
+        <li>
+            {{ item.name }} — {{ item.status_label }}
+        </li>
+
+        {% endif %}
+
+        {% endfor %}
+
+    </ul>
+
+    <p class="caption">
+        실제 기능 실행, 로그인 이후 화면 및 내부 API는
+        진단 범위에 따라 추가 확인이 필요합니다.
+    </p>
+
+</div>
+
+{% endif %}
