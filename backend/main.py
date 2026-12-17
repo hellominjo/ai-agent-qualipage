@@ -56,13 +56,13 @@ class BrowserAuditRequest(BaseModel):
 
 
 
-@app.get("/health")
+@app.get("/health", tags=["System"])
 async def health():
     return {"status": "ok"}
 
 
 # PageSpeed 단독 진단
-@app.post("/api/audit")
+@app.post("/api/audit", tags=["Audits"])
 async def audit(request: AuditRequest):
 
     result = await analyze_pagespeed(
@@ -72,7 +72,7 @@ async def audit(request: AuditRequest):
     return result
 
 # Playwright 단독 진단
-@app.post("/api/audit/browser")
+@app.post("/api/audit/browser", tags=["Audits"])
 async def browser_audit(
     request: BrowserAuditRequest
 ):
@@ -82,7 +82,7 @@ async def browser_audit(
     )
 
 # 전체 통합 진단
-@app.post("/api/audit/full")
+@app.post("/api/audit/full", tags=["Audits"])
 async def full_audit(
     request: BrowserAuditRequest
 ):
@@ -92,7 +92,7 @@ async def full_audit(
     )
 
 # Analyzer :  AI 분석 테스트
-@app.post("/api/audit/analysis")
+@app.post("/api/audit/analysis", tags=["Audits"])
 async def audit_analysis(
     request: BrowserAuditRequest
 ):
@@ -112,7 +112,7 @@ async def audit_analysis(
     }
 
 # 진단 리포트 미리보기
-@app.post("/api/report/preview")
+@app.post("/api/report/preview", tags=["Reports"])
 async def report_preview(request: BrowserAuditRequest):
 
     # 1. 웹사이트 진단
@@ -155,7 +155,7 @@ async def report_preview(request: BrowserAuditRequest):
     }
 
 # Analyzer
-@app.post("/api/audit/vision")
+@app.post("/api/audit/vision", tags=["Audits"])
 async def audit_vision(request: BrowserAuditRequest):
 
     browser = await analyze_browser(
@@ -175,7 +175,7 @@ async def audit_vision(request: BrowserAuditRequest):
 from uuid import UUID
 
 # 리포트 조회기능
-@app.get("/api/reports/{report_id}/free")
+@app.get("/api/reports/{report_id}/free", tags=["Reports"])
 async def read_free_report(report_id: UUID):
 
     report = await get_report(str(report_id))

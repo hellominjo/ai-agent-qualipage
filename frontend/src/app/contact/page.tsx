@@ -10,9 +10,10 @@ const API_URL = (
 
 const CATEGORIES = [
   { value: "service", label: "서비스 이용 문의" },
+  { value: "renewal", label: "사이트 개선 문의" },
+  { value: "price", label: "이용권 관련 문의" },
   { value: "report", label: "진단 및 리포트 문의" },
   { value: "payment", label: "결제 및 환불 문의" },
-  { value: "price", label: "이용권 관련 문의" },
   { value: "other", label: "기타 문의" },
 ];
 
