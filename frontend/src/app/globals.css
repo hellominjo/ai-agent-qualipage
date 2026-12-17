@@ -5889,3 +5889,8 @@ html:has(.qp-legal) {
     scroll-margin-top: 80px;
   }
 }
+
+
+button {
+  cursor: pointer !important;
+}
