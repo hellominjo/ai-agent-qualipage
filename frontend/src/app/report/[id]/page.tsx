@@ -27,6 +27,8 @@ import {
   useState,
 } from "react";
 
+import { requestPayment } from "@/lib/payment";
+import { SERVICE_NAMES, SERVICE_PRICES } from "@/lib/types";
 
 import ReportPurchase from "@/components/report/ReportPurchase";
 import ReportGenerating from "@/components/report/ReportGenerating";
@@ -50,6 +52,7 @@ interface ReportInfo {
   audit_type: "website" | "vibe";
   audit_status: string;
 }
+
 
 /* =========================
    Report Content
@@ -181,10 +184,25 @@ function ReportContent() {
 
   try {
     // 03. Create Order
-    const order = await createOrder(
-      report.report_id,
-      recipient
-    );
+    if (!report) {
+      throw new Error("리포트 정보를 확인할 수 없습니다.");
+    }
+
+    const order = await createOrder({
+      product_code: "report",
+      report_id: report.report_id,
+      email: email,
+      amount: SERVICE_PRICES.open,
+    });
+
+    console.log("[SERVICE PRICE]", SERVICE_PRICES.open);
+    console.log("[ORDER AMOUNT]", order.amount);
+
+     requestPayment(
+        SERVICE_NAMES.report,
+        order.amount,
+        order.order_id
+      );
 
     // 04. Free Order
     if (
@@ -217,10 +235,21 @@ function ReportContent() {
       return;
     }
 
-    // 05. PayApp (추후 연동)
-    throw new Error(
-      "주문 승인 상태를 확인할 수 없습니다."
-    );
+    // 05. PayApp 결제
+    if (
+      order.status === "pending" &&
+      order.payment_provider === "payapp"
+    ) {
+      requestPayment(
+        SERVICE_NAMES.report,
+        order.amount,
+        order.order_id
+      );
+
+      return;
+    }
+
+    throw new Error("주문 승인 상태를 확인할 수 없습니다.");
 
   } finally {
     submittingRef.current = false;

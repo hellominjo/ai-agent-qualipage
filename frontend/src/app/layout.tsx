@@ -1,3 +1,5 @@
+import Script from "next/script";
+
 import type { Metadata } from "next";
 
 import Header from "@/components/Header";
@@ -20,6 +22,11 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body>
+        
+        <Script
+          src="https://lite.payapp.kr/public/api/v2/payapp-lite.js"
+          strategy="afterInteractive"
+        />
         <Header />
 
         <div className="site-content">

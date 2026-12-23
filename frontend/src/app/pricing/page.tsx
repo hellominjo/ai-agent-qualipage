@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Check,
   ArrowRight,
@@ -15,7 +15,7 @@ import PricingModal, {
   type ProductType,
 } from "@/components/PricingModal";
 
-import { SERVICE_PRICES, formatPrice } from "@/lib/types";
+import { SERVICE_NAMES, SERVICE_PRICES, formatPrice} from "@/lib/types";
 
 const PRODUCTS = [
   {
@@ -38,7 +38,7 @@ const PRODUCTS = [
   },
   {
     id: "fix",
-    name: "홈페이지 오류 수정",
+    name: SERVICE_NAMES.fix,
     nameEn: "Bug Fix",
     icon: Wrench,
     price: formatPrice(SERVICE_PRICES.fix),
@@ -56,7 +56,7 @@ const PRODUCTS = [
   },
   {
     id: "optimization",
-    name: "홈페이지 최적화",
+    name: SERVICE_NAMES.optimization,
     nameEn: "Optimization",
     icon: Gauge,
      price: formatPrice(SERVICE_PRICES.optimization),
@@ -74,7 +74,7 @@ const PRODUCTS = [
   },
   {
     id: "build",
-    name: "홈페이지 제작",
+    name: SERVICE_NAMES.build,
     nameEn: "Website Build",
     icon: Monitor,
     price: formatPrice(SERVICE_PRICES.build),
@@ -93,7 +93,6 @@ const PRODUCTS = [
 ] as const;
 
 const COMPARISON = [
-  ["이용 가격", formatPrice(SERVICE_PRICES.care.monthly), formatPrice(SERVICE_PRICES.care.yearly)],
   ["관리 대상", "도메인 1개", "도메인 1개"],
   ["홈페이지 상태 모니터링", "매주", "매주"],
   ["웹사이트 품질 진단", "주 1회", "주 1회"],
@@ -144,6 +143,24 @@ export default function PricingPage() {
 
   const [openFaq, setOpenFaq] =
     useState<number | null>(null);
+
+
+    // 결제 후 기존 모달 복원 (추가)
+  useEffect(() => {
+    const saved = sessionStorage.getItem("payment_order");
+    if (!saved) return;
+
+    const order = JSON.parse(saved);
+
+    const orderId = new URLSearchParams(
+      window.location.search
+    ).get("orderId");
+
+    if (orderId && orderId === order.order_id) {
+      setInitialPlan(order.plan);
+      setSelectedProduct(order.product);
+    }
+  }, []);
 
   const openModal = (
     product: ProductType,
@@ -281,13 +298,18 @@ export default function PricingPage() {
                     <span>Yearly</span>
                     <strong>1년 이용권</strong>
                     <small className="qp-discount-badge">
-                      2개월 무료
+                      30% 할인
                     </small>
                   </th>
                 </tr>
               </thead>
 
               <tbody>
+
+                <tr><td>이용 가격</td>
+                  <td>{formatPrice(SERVICE_PRICES.care.monthly)}</td>
+                  <td><span className="oprice">228,000</span> <br />{formatPrice(SERVICE_PRICES.care.yearly)}</td>
+                </tr>
                 {COMPARISON.map(([label, monthly, yearly]) => (
                   <tr key={label}>
                     <td>{label}</td>

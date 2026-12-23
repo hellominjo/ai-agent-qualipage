@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 
-import { Suspense } from "react";
-import { ScanLine, Plus } from "lucide-react";
+import { useState, Suspense } from "react";
+import {  Menu, X, ChevronDown, ScanLine, Plus } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 import Image from "next/image";
 import logo from "@/app/logo.png";
 
+
 function HeaderContent() {
 
+  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
   return (   
@@ -31,33 +33,48 @@ function HeaderContent() {
         </span>
       </Link>
        <nav className="header-nav">
-          <Link
-            href="/pricing"
-            className={`nav-pricing-link ${
-              pathname === "/pricing" ? "is-active" : ""
-            }`}
-          >
-            이용권 구매
-          </Link>
+  <Link
+    href="/pricing"
+    className={`nav-pricing-link ${
+      pathname === "/pricing" ? "is-active" : ""
+    }`}
+    onClick={() => setMenuOpen(false)}
+  >
+    이용권 구매
+  </Link>
 
-          <Link
-            href="/about"
-            className={`nav-link ${
-              pathname === "/about" ? "is-active" : ""
-            }`}
-          >
-            서비스 소개
-          </Link>
+  <div className={`nav-menu ${menuOpen ? "is-open" : ""}`}>
+    <Link
+      href="/about"
+      className={`nav-link ${
+        pathname === "/about" ? "is-active" : ""
+      }`}
+      onClick={() => setMenuOpen(false)}
+    >
+      서비스 소개
+    </Link>
 
-          <Link
-            href="/samples"
-            className={`nav-link ${
-              pathname === "/samples" ? "is-active" : ""
-            }`}
-          >
-            샘플 리포트
-          </Link>
-        </nav>
+    <Link
+      href="/samples"
+      className={`nav-link ${
+        pathname === "/samples" ? "is-active" : ""
+      }`}
+      onClick={() => setMenuOpen(false)}
+    >
+      샘플 리포트
+    </Link>
+  </div>
+
+  <button
+    type="button"
+    className="nav-menu-toggle"
+    onClick={() => setMenuOpen(!menuOpen)}
+    aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
+    aria-expanded={menuOpen}
+  >
+    {menuOpen ? <X size={24} /> : <Menu size={24} />}
+  </button>
+</nav>
       </div>
     </header>
   );

@@ -7,9 +7,10 @@ import { getAudit } from "@/lib/api";
 import Link from "next/link";
 
 import ReportSample from "@/components/report/ReportSample";
-const REPORT_PRICE = Number(process.env.NEXT_PUBLIC_REPORT_PRICE);
+import { SERVICE_PRICES } from "@/lib/types";
+
 const IS_VALID_REPORT_PRICE =
-  Number.isSafeInteger(REPORT_PRICE) && REPORT_PRICE > 0;
+  Number.isSafeInteger(SERVICE_PRICES.report) && SERVICE_PRICES.report > 0;
 
 import {
   Gauge,
@@ -1021,13 +1022,13 @@ function PremiumCTA({
          <div className="qa-promotion-price">
           <strong className="qa-original-price">
             {IS_VALID_REPORT_PRICE
-              ? `${REPORT_PRICE.toLocaleString("ko-KR")}원`
+              ? `${SERVICE_PRICES.report.toLocaleString("ko-KR")}원`
               : "가격 확인 중"}           
           </strong>          
-           <span className="qa-sale-price">0원</span>
+           <span className="qa-sale-price">{SERVICE_PRICES.open.toLocaleString("ko-KR")}원</span>
           <span className="qa-sale-badge">오픈 특가</span>
-          </div>
-          
+          </div>     
+
         </div>
 
         <button

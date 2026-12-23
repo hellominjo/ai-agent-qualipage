@@ -5,19 +5,32 @@ import { FileText, LoaderCircle, CreditCard } from "lucide-react";
 import ReportFeatures from "./ReportFeatures";
 import ReportSample from "./ReportSample";
 
+import { requestPayment } from "@/lib/payment";
+
+import { SERVICE_NAMES, SERVICE_PRICES, orderId } from "@/lib/types";
+
 interface Props {
   auditType: "website" | "vibe";
-  onPayment: (email: string) => Promise<void>;
+  onPayment: (email: string, buyerName: string) => Promise<void>;
 }
 
-const REPORT_PRICE = Number(process.env.NEXT_PUBLIC_REPORT_PRICE);
-const REPORT_CURRENCY = process.env.NEXT_PUBLIC_REPORT_CURRENCY;
-
+declare global {
+  interface Window {
+    requestPayment: (
+      shopname: string,
+      goodname: string,
+      price: number,
+      orderId: string
+    ) => void;
+  }
+}
 
 export default function ReportPurchase({
   auditType,
   onPayment,
 }: Props) {
+
+  const [buyerName, setBuyerName] = useState("");
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
   const [paymentError, setPaymentError] = useState("");
@@ -26,8 +39,12 @@ export default function ReportPurchase({
 
   const emailRef = useRef<HTMLInputElement>(null);
 
+ 
   const handlePayment = async () => {
+
+    // 결제 테스트용
     const value = email.trim();
+    const name = buyerName.trim() || "홍길동";
 
     setPaymentError("");
 
@@ -45,21 +62,32 @@ export default function ReportPurchase({
       return;
     }
 
+    console.log('결제 테스트');    
+
     setEmailError("");
     setIsPaying(true);
 
     try {
-      await onPayment(value);
-    } catch (error) {
+      console.log("[01] 결제 버튼 클릭", value);
+
+      await onPayment(value, name);
+
+      console.log("[02] onPayment 실행 완료");
+
+    } catch (err) {
+
+      console.error("[PAYMENT ERROR]", err);
+
       setPaymentError(
-        error instanceof Error
-          ? error.message
-          : "결제 요청에 실패했습니다."
+        err instanceof Error
+          ? err.message
+          : "결제 요청 중 오류가 발생했습니다."
       );
     } finally {
       setIsPaying(false);
     }
   };
+
 
   return (
     <>
@@ -86,9 +114,9 @@ export default function ReportPurchase({
 
          <div className="qa-promotion-price">
           <strong className="qr-product-price">
-            {REPORT_PRICE.toLocaleString("ko-KR")}원     
+            {SERVICE_PRICES.report.toLocaleString("ko-KR")}원     
           </strong>          
-           <span className="qa-sale-price">0원</span>
+           <span className="qa-sale-price">{SERVICE_PRICES.open.toLocaleString("ko-KR")}원</span>
            <span className="qa-sale-badge">오픈 특가</span>
           </div>
         </div>
@@ -148,10 +176,11 @@ export default function ReportPurchase({
         </div>
   
   
-          <button
-          type="submit"
+        <button
+          type="button"
           className="qr-payment-button"
           disabled={isPaying}
+          onClick={handlePayment}
         >
           {isPaying ? (
             <>

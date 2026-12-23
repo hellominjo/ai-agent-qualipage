@@ -79,7 +79,10 @@ export interface PremiumReportData {
   master_prompt?: string;
 }
 
+
 export type ServicePrices = {
+  open: number;
+  report: number;
   care: {
     monthly: number;
     yearly: number;
@@ -89,17 +92,85 @@ export type ServicePrices = {
   build: number;
 };
 
-const rawPrices = process.env.NEXT_PUBLIC_SERVICE_PRICES;
+export const SERVICE_PRICES: ServicePrices = JSON.parse(
+  process.env.NEXT_PUBLIC_SERVICE_PRICES || "{}"
+);
 
-if (!rawPrices) {
-  throw new Error("NEXT_PUBLIC_SERVICE_PRICES is missing");
+if (!SERVICE_PRICES.report) {
+  throw new Error("Invalid SERVICE_PRICES: report is missing");
 }
 
-export const SERVICE_PRICES: ServicePrices = JSON.parse(rawPrices);
+export const SERVICE_NAMES = JSON.parse(
+  process.env.NEXT_PUBLIC_SERVICE_NAMES || "{}"
+);
 
-if (!SERVICE_PRICES.care) {
-  throw new Error("Invalid SERVICE_PRICES: care is missing");
+if (!SERVICE_NAMES.report) {
+  throw new Error("Invalid SERVICE_NAMES: report is missing");
 }
+
+
+// ---------------------------------
+// Order Types
+// ---------------------------------
+
+export type ProductCode =
+  | "report"
+  | "care_monthly"
+  | "care_yearly"
+  | "fix"
+  | "optimization"
+  | "build";
+
+export type ProcessingStatus =
+  | "pending"
+  | "processing"
+  | "completed"
+  | "failed";
+
+export interface OrderRequest {
+  product_code: ProductCode;
+  buyer_name?: string | null;
+  report_id?: string | null;
+  email: string;
+  amount?: number;
+}
+
+export interface OrderResponse {
+  order_id: string;
+  product_code: ProductCode;
+  buyer_name?: string | null;
+  report_id: string | null;
+  amount: number;
+  currency: string;
+  status: string;
+  payment_provider: string;
+  processing_status: ProcessingStatus;
+  current_step: number;
+  access_token: string | null;
+  message: string;
+}
+
+export interface OrderStatusResponse {
+  order_id: string;
+  product_code: ProductCode;
+  buyer_name?: string | null;
+  report_id: string | null;
+  status: string;
+  processing_status: ProcessingStatus;
+  current_step: number;
+  delivery_status: "pending" | "sending" | "sent" | "failed" | null;
+  file_name: string | null;
+  download_url: string | null;
+  completed_at: string | null;
+  message: string;
+}
+
+
+// ---------------------------------
+// Common
+// ---------------------------------
+
+export const orderId = "";
 
 export const formatPrice = (price: number) =>
   `${price.toLocaleString("ko-KR")}`;

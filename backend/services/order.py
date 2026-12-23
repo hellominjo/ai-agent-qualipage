@@ -6,6 +6,8 @@ import asyncio
 from pathlib import Path
 from dotenv import load_dotenv
 
+from schemas.order import ProductCode
+
 from database.orders import (
     create_order,
     get_order,
@@ -46,6 +48,10 @@ from services.storage import (
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 
+PAYMENT_MODE = "payapp"
+REPORT_PRICE = int(os.environ["REPORT_PRICE"])
+REPORT_CURRENCY = "KRW"
+
 load_dotenv(BASE_DIR / ".env")
 
 PAYMENT_MODE = os.getenv("PAYMENT_MODE", "")
@@ -57,9 +63,13 @@ REPORT_CURRENCY = os.getenv("REPORT_CURRENCY", "KRW")
 # Order Creation
 # ==========================================
 
+
 def create_report_order(
-    report_id: str,
-    email: str
+    report_id: str | None,
+    email: str,
+    product_code: ProductCode = "report",
+    amount: int | None = None,
+    buyer_name: str | None = None
 ) -> dict:
 
     email = email.strip()
@@ -67,46 +77,56 @@ def create_report_order(
     if not email or "@" not in email:
         raise ValueError("Invalid email address")
 
-    report = get_report(report_id)
+    # 리포트 상품 검증
+    if product_code == "report":
 
-    response = (
-        supabase.schema("qualipage")
-        .table("audits")
-        .select("status")
-        .eq("id", report["audit_id"])
-        .execute()
+        if not report_id:
+            raise ValueError("Report ID is required")
+
+        report = get_report(report_id)
+
+        if not report:
+            raise ValueError("Report not found")
+
+        response = (
+            supabase.schema("qualipage")
+            .table("audits")
+            .select("status")
+            .eq("id", report["audit_id"])
+            .execute()
+        )
+
+        if not response.data:
+            raise RuntimeError("Audit not found")
+
+        audit_status = response.data[0]["status"]
+
+        if audit_status != "completed":
+            raise ValueError("Audit is not completed")
+
+    # 일반 상품 검증
+    else:
+
+        if report_id is not None:
+            raise ValueError("Invalid report ID")
+
+    # 주문 금액 검증
+    if amount is None or amount < 0:
+        raise ValueError("Invalid payment amount")
+
+    is_free = amount == 0
+
+    # 주문 생성
+    return create_order(
+        product_code=product_code,
+        report_id=report_id,
+        buyer_name=buyer_name.strip() or None if buyer_name else None,
+        email=email,
+        amount=amount,
+        currency=REPORT_CURRENCY,
+        payment_provider="free" if is_free else "payapp",
+        status="paid" if is_free else "pending"
     )
-
-    if not response.data:
-        raise RuntimeError("Audit not found")
-
-    audit_status = response.data[0]["status"]
-
-    if audit_status != "completed":
-        raise ValueError(
-            f"Audit is not completed: "
-            f"audit_id={report['audit_id']}, "
-            f"status={audit_status}"
-        )
-
-    if PAYMENT_MODE == "free":
-
-        return create_order(
-            report_id=report_id,
-            email=email,
-            amount=0,
-            currency=REPORT_CURRENCY,
-            payment_provider="free",
-            status="paid"
-        )
-
-    if PAYMENT_MODE == "payapp":
-
-        raise NotImplementedError(
-            "PayApp integration is not implemented"
-        )
-
-    raise ValueError("Invalid PAYMENT_MODE")
 
 
 async def update_order_step(

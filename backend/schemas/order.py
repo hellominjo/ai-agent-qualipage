@@ -1,13 +1,11 @@
-"""Order request and response schemas."""
 
-from uuid import UUID
-from pydantic import BaseModel, EmailStr
+"""Order request and response schemas."""
 
 from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, model_validator
 
 
 # ---------------------------------
@@ -18,7 +16,21 @@ ProcessingStatus = Literal[
     "pending",
     "processing",
     "completed",
-    "failed"
+    "failed",
+]
+
+
+# ---------------------------------
+# Product Code
+# ---------------------------------
+
+ProductCode = Literal[
+    "report",
+    "care_monthly",
+    "care_yearly",
+    "fix",
+    "optimization",
+    "build",
 ]
 
 
@@ -28,8 +40,30 @@ ProcessingStatus = Literal[
 
 class OrderRequest(BaseModel):
 
-    report_id: UUID
+    product_code: ProductCode = "report"
+    report_id: UUID | None = None
     email: EmailStr
+    amount: int | None = Field(default=None, gt=0)
+    buyer_name: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=100
+    )
+
+    @model_validator(mode="after")
+    def validate_report_id(self):
+
+        if self.product_code == "report" and self.report_id is None:
+            raise ValueError(
+                "리포트 상품은 report_id가 필요합니다."
+            )
+
+        if self.product_code != "report" and self.report_id is not None:
+            raise ValueError(
+                "일반 상품은 report_id가 필요하지 않습니다."
+            )
+
+        return self
 
 
 # ---------------------------------
@@ -39,7 +73,9 @@ class OrderRequest(BaseModel):
 class OrderResponse(BaseModel):
 
     order_id: UUID
-    report_id: UUID
+    product_code: ProductCode
+    report_id: UUID | None = None
+    buyer_name: str | None = None
 
     amount: int
     currency: str
@@ -69,7 +105,9 @@ class OrderResponse(BaseModel):
 class OrderStatusResponse(BaseModel):
 
     order_id: UUID
-    report_id: UUID
+    product_code: ProductCode
+    report_id: UUID | None = None
+    buyer_name: str | None = None
 
     # Payment
     status: str

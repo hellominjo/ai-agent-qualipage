@@ -108,8 +108,15 @@ async def create_order(
         # 1. 주문 생성
         order = await asyncio.to_thread(
             create_report_order,
-            report_id=str(request.report_id),
+            product_code=request.product_code,
+            report_id=(
+                str(request.report_id)
+                if request.report_id is not None
+                else None
+            ),
+            buyer_name=request.buyer_name,
             email=str(request.email),
+            amount=request.amount,
         )
 
         order_id = str(order["id"])
@@ -121,8 +128,11 @@ async def create_order(
         )
 
         # 3. 주문 승인 시 Background 처리
-        if order["status"] == "paid":
-
+        if (
+            order["status"] == "paid"
+            and order["payment_provider"] == "free"
+            and order["product_code"] == "report"
+        ):
             background_tasks.add_task(
                 run_order_processing,
                 order_id,
@@ -131,6 +141,8 @@ async def create_order(
         # 4. 주문 응답
         return {
             "order_id": order_id,
+            "product_code": order["product_code"],
+            "buyer_name": order.get("buyer_name"),
             "report_id": order["report_id"],
             "amount": order["amount"],
             "currency": order["currency"],
@@ -140,8 +152,9 @@ async def create_order(
             "current_step": order["current_step"],
             "access_token": access_token,
             "message": (
-                "주문이 접수되었습니다. "
-                "리포트 생성이 완료되면 이메일로 발송됩니다."
+                "결제를 진행해 주세요."
+                if order["status"] == "pending"
+                else "주문이 접수되었습니다."
             ),
         }
 
@@ -218,7 +231,9 @@ async def get_order_status(
                 detail="주문 정보를 찾을 수 없습니다.",
             )
 
+ 
         # 4. 주문 처리 상태 확인
+        product_code = order["product_code"]
         processing_status = order["processing_status"]
         current_step = order["current_step"]
 
@@ -226,58 +241,71 @@ async def get_order_status(
         file_name = None
         download_url = None
 
-        message = STEP_MESSAGES.get(
-            current_step,
-            "리포트를 처리하고 있습니다.",
+        message = (
+            STEP_MESSAGES.get(
+                current_step,
+                "리포트를 처리하고 있습니다.",
+            )
+            if product_code == "report"
+            else "서비스 주문을 처리하고 있습니다."
         )
 
         # 5. 주문 처리 대기
         if processing_status == "pending":
 
-            message = "주문이 접수되었습니다."
+            if order["status"] == "pending":
+                message = "결제 대기 중입니다."
+            else:
+                message = "주문이 접수되었습니다."
 
         # 6. 주문 처리 실패
         elif processing_status == "failed":
 
             message = (
-                "리포트 처리 중 오류가 발생했습니다. "
+                "주문 처리 중 오류가 발생했습니다. "
                 "고객지원에 문의해 주세요."
             )
 
         # 7. 주문 처리 완료
         elif processing_status == "completed":
 
-            report = await asyncio.to_thread(
-                get_report,
-                str(order["report_id"]),
-            )
+            if product_code == "report":
 
-            if not report or not report.get("storage_path"):
-
-                raise HTTPException(
-                    status_code=500,
-                    detail="리포트 파일 정보를 확인할 수 없습니다.",
+                report = await asyncio.to_thread(
+                    get_report,
+                    str(order["report_id"]),
                 )
 
-            # 해당 주문의 완료 상태 기준
-            delivery_status = "sent"
+                if not report or not report.get("storage_path"):
 
-            file_name = report.get("file_name")
+                    raise HTTPException(
+                        status_code=500,
+                        detail="리포트 파일 정보를 확인할 수 없습니다.",
+                    )
 
-            # PDF Signed URL 생성
-            download_url = await asyncio.to_thread(
-                create_download_url,
-                report["storage_path"],
-            )
+                delivery_status = "sent"
+                file_name = report.get("file_name")
 
-            message = (
-                "리포트 생성 및 이메일 발송이 완료되었습니다."
-            )
+                download_url = await asyncio.to_thread(
+                    create_download_url,
+                    report["storage_path"],
+                )
+
+                message = (
+                    "리포트 생성 및 이메일 발송이 완료되었습니다."
+                )
+
+            else:
+
+                message = "서비스 주문 처리가 완료되었습니다."
+
 
         # 8. 주문 상태 응답
         return {
             "order_id": order["id"],
-            "report_id": order["report_id"],
+            "product_code": order["product_code"],
+            "buyer_name": order.get("buyer_name"),
+            "report_id": order["report_id"],  
             "status": order["status"],
             "processing_status": processing_status,
             "current_step": current_step,

@@ -1,10 +1,9 @@
 import { CreditCard, Check } from "lucide-react";
+import { SERVICE_NAMES, SERVICE_PRICES } from "@/lib/types";
 
 interface Props {
   reportId: string;
 }
-
-const REPORT_PRICE = Number(process.env.NEXT_PUBLIC_REPORT_PRICE);
 
 export default function Payment({ reportId }: Props) {
   const features = [
@@ -28,7 +27,7 @@ export default function Payment({ reportId }: Props) {
       <h2>웹사이트 상세 개선 리포트</h2>
 
       <div className="payment-price">
-        {REPORT_PRICE.toLocaleString("ko-KR")}<small>원</small>
+        {SERVICE_PRICES.report.toLocaleString("ko-KR")}<small>원</small>
       </div>
 
       <p className="muted">

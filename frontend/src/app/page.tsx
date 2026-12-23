@@ -194,9 +194,9 @@ export default function Home() {
           : "진단 중 오류가 발생했습니다."
       );
 
-    } finally {
       setLoading(false);
-    }
+
+    } 
   };
 
   const clearUrl = () => {

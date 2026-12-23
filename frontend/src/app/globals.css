@@ -5782,6 +5782,95 @@ a:focus-visible {
   text-decoration: underline;
 }
 
+/* Input Keyboard */
+
+/* 터치 강조 효과 제거 */
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+@media screen and (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+.oprice {color: rgb(148, 146, 146) !important; font-weight: 500; text-decoration: line-through;}
+
+
+/* 데스크톱 메뉴 */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-menu-toggle {
+  display: none;
+}
+
+/* 모바일 메뉴 */
+@media (max-width: 767px) {
+  .header-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    color: #334155;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    min-width: 160px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    z-index: 100;
+  }
+
+  .nav-menu.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-menu .nav-link {
+    display: block;
+    padding: 14px 18px;
+    white-space: nowrap;
+  }
+
+  .nav-menu .nav-link + .nav-link {
+    border-top: 1px solid #f1f5f9;
+  }
+}
+
 /* Tables */
 
 .qp-legal-table-wrap {

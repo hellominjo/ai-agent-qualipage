@@ -1,7 +1,20 @@
 import type {
   AuditResponse,
-  FreeReportResponse,  
+  FreeReportResponse,
+  OrderRequest,
+  OrderResponse,
+  OrderStatusResponse,
 } from "./types";
+
+export type {
+  ProcessingStatus,
+  OrderResponse,
+  OrderStatusResponse,
+} from "./types";
+
+export type DeliveryStatus = NonNullable<
+  OrderStatusResponse["delivery_status"]
+>;
 
 const API_URL = (
   process.env.NEXT_PUBLIC_API_URL ||
@@ -27,6 +40,9 @@ async function request<T>(
 
   if (!response.ok) {
     const error = await response.json().catch(() => null);
+
+    // 추가
+    console.error("[API VALIDATION ERROR]", error);
 
     throw new Error(
       typeof error?.detail === "string"
@@ -83,45 +99,24 @@ export function getFreeReport(reportId: string) {
   );
 }
 
-// STEP4. 리포트 주문 요청
-export type ProcessingStatus =
-  | "pending"
-  | "processing"
-  | "completed"
-  | "failed";
 
-export type DeliveryStatus =
-  | "pending"
-  | "sending"
-  | "sent"
-  | "failed";
-
-export interface OrderResponse {
-  order_id: string;
-  report_id: string;
-  amount: number;
-  currency: string;
-  status: string;
-  payment_provider: string;
-  processing_status: ProcessingStatus;
-  current_step: number;
-  access_token: string | null;
-  message: string;
-}
-
+// STEP4. 상품 주문 요청
 export function createOrder(
-  reportId: string,
-  email: string
-) {
+  data: OrderRequest
+): Promise<OrderResponse> {
   return request<OrderResponse>("/api/orders", {
     method: "POST",
     body: JSON.stringify({
-      report_id: reportId,
-      email: email.trim(),
+      product_code: data.product_code,
+      report_id: data.report_id ?? null,
+      buyer_name: data.buyer_name?.trim() || null,
+      email: data.email.trim(),
+      amount: data.amount,
     }),
   });
 }
 
+// STEP5. 상품 주문 상태 조회
 export async function getOrderStatus(
   orderId: string,
   accessToken: string
@@ -136,18 +131,4 @@ export async function getOrderStatus(
       cache: "no-store",
     }
   );
-}
-
-// STEP5. 리포트 주문 싱태
-export interface OrderStatusResponse {
-  order_id: string;
-  report_id: string;
-  status: string;
-  processing_status: ProcessingStatus;
-  current_step: number;
-  delivery_status: DeliveryStatus | null;
-  file_name: string | null;
-  download_url: string | null;
-  completed_at: string | null;
-  message: string;
 }
