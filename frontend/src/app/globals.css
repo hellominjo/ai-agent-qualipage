@@ -2863,19 +2863,26 @@ a:focus-visible {
   }
 
   .qi-page .qi-two-column {
-    gap: 12px;
+    gap: 13px;
   }
 
   .qi-page .qi-type-card {
-    padding: 14px;
+    padding: 30px 10px;
+  }
+
+  .qi-page .qi-type-card > svg{
+     display: block;
+     margin: 0 auto;     
   }
 
   .qi-page .qi-type-card > h3 {
-    font-size: 14px;
+    font-size: 22px;
+    text-align: center;
   }
 
   .qi-page .qi-type-card > p {
-    font-size: 12px;
+    font-size: 13px;
+    text-align: center;
   }
 
   .qi-page .qi-audit-divider {
@@ -2885,10 +2892,18 @@ a:focus-visible {
   .qi-page .qi-audit-label {
     margin-bottom: 20px;
     font-size: 13px;
+    padding-left: 20px;
   }
 
   .qi-page .qi-audit-items {
     gap: 20px;
+    padding: 20px;
+  }
+
+
+  .qi-page .qi-two-column {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 
   .qi-page .qi-audit-item {
@@ -2901,12 +2916,12 @@ a:focus-visible {
   }
 
   .qi-page .qi-audit-content h5 {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .qi-page .qi-audit-content p {
     margin-top: 5px;
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .qi-page .qi-step h3 {
@@ -3590,7 +3605,7 @@ a:focus-visible {
 
 .qa-score-pending-label {
   color: #64748b;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -5567,7 +5582,7 @@ a:focus-visible {
 
 @media (max-width: 600px) {
   .qp-contact {
-    padding: 40px 20px 64px;
+    padding: 40px 10px 64px;
   }
 
   .qp-contact-form {
@@ -5982,4 +5997,45 @@ html:has(.qp-legal) {
 
 button {
   cursor: pointer !important;
+}
+
+/* Reorder Audit */
+
+@media (max-width: 767px) {
+  .audit-form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .audit-form > .audit-options {
+    display: contents;
+  }
+
+  .audit-form .audit-types {
+    order: 1;
+  }
+
+  .audit-form > .audit-field {
+    order: 2;
+  }
+
+  .audit-form .device-options {
+    order: 3;
+  }
+
+  .audit-form > .audit-description {
+    order: 4;
+  }
+
+  .audit-form > .audit-submit {
+    order: 5;
+  }
+
+  .audit-form > .audit-error {
+    order: 6;
+  }
+
+  .audit-form > .audit-notice {
+    order: 7;
+  }
 }

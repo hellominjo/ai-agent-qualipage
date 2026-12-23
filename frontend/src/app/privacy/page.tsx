@@ -34,11 +34,11 @@ export default function PrivacyPage() {
 
       <div className="qp-legal-intro">
         <p>
-          제로파운드 스튜디오(이하 &quot;ZEROFOUND&quot;)는
+          제로파운드 스튜디오(이하 &quot;제로파운드&quot;)는
           「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고
           관련 고충을 원활하게 처리하기 위해 다음과 같이
           개인정보처리방침을 수립합니다.
-          본 방침은 ZEROFOUND가 운영하는 QualiPage 서비스에 적용됩니다.
+          본 방침은 제로파운드가 운영하는 QualiPage 서비스에 적용됩니다.
         </p>
       </div>
 
@@ -48,13 +48,13 @@ export default function PrivacyPage() {
           <h3>무료 진단을 이용할 때</h3>
           <p>
             별도의 회원가입 없이 이용할 수 있습니다.
-            입력한 <strong>웹사이트 주소와 진단 데이터</strong>는
+            입력하신 <strong>웹사이트 주소와 진단 데이터</strong>는
             분석 및 결과 제공을 위해 서버에서 처리됩니다.
           </p>
         </article>
 
         <article>
-          <h3>상세 리포트를 구매할 때</h3>
+          <h3>AI 분석 리포트를 구매할 때</h3>
           <p>
             리포트 생성과 발송을 위해
             <strong> 이메일과 진단 정보</strong>를 수집합니다.
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
           <h3>서비스 이용 및 문의할 때</h3>
           <p>
             서비스 제공과 답변을 위해
-            <strong> 이름, 이메일 및 요청 내용</strong>을
+            <strong> 이름, 이메일, 사이트 주소 및 요청 내용</strong>을
             수집합니다.
           </p>
         </article>
@@ -103,14 +103,14 @@ export default function PrivacyPage() {
                 <tr>
                   <td>무료 진단</td>
                   <td>
-                    웹사이트 주소, 진단 유형, 기기 유형, 진단 결과
+                    사이트 주소, 진단 유형, 기기 유형, 진단 결과
                   </td>
-                  <td>웹사이트 분석 및 진단 결과 제공</td>
+                  <td>사이트 분석 및 진단 결과 제공</td>
                 </tr>
                 <tr>
-                  <td>상세 리포트</td>
+                  <td>AI 분석 리포트</td>
                   <td>
-                    이메일 주소, 웹사이트 주소, 진단 데이터,
+                    이메일 주소, 사이트 주소, 진단 데이터,
                     리포트 생성 정보
                   </td>
                   <td>AI 상세 분석, 리포트 제작 및 발송</td>
@@ -132,7 +132,7 @@ export default function PrivacyPage() {
                   <td>서비스 제공, 계약 관리 및 고객 지원</td>
                 </tr>
                 <tr>
-                  <td>문의</td>
+                  <td>문의사항</td>
                   <td>
                     문의 유형, 이름 또는 회사명, 이메일 주소,
                     문의 내용
@@ -153,7 +153,7 @@ export default function PrivacyPage() {
 
           <p>
             카드 번호 등 결제 정보는 결제대행사가 직접 처리하며,
-            ZEROFOUND는 이를 직접 수집하거나 저장하지 않습니다.
+            제로파운드는 이를 직접 수집하거나 저장하지 않습니다.
           </p>
 
           <p>
@@ -205,7 +205,7 @@ export default function PrivacyPage() {
           <h2>3. 개인정보의 제3자 제공</h2>
 
           <p>
-            ZEROFOUND는 이용자의 개인정보를 원칙적으로
+            제로파운드는 이용자의 개인정보를 원칙적으로
             제3자에게 제공하지 않습니다.
             다만 다음의 경우에는 예외로 합니다.
           </p>
@@ -221,7 +221,7 @@ export default function PrivacyPage() {
           <h2>4. 개인정보 처리 위탁</h2>
 
           <p>
-            ZEROFOUND는 원활한 서비스 제공을 위해 다음과 같이
+            제로파운드는 원활한 서비스 제공을 위해 다음과 같이
             개인정보 처리 업무를 위탁할 수 있습니다.
           </p>
 
@@ -325,7 +325,7 @@ export default function PrivacyPage() {
           <h2>6. 쿠키와 분석 도구</h2>
 
           <p>
-            ZEROFOUND는 서비스 이용 환경 개선, 이용 통계 분석
+            제로파운드는 서비스 이용 환경 개선, 이용 통계 분석
             및 서비스 품질 향상을 위해 쿠키 또는 웹 분석 도구를
             사용할 수 있습니다.
           </p>
@@ -350,7 +350,7 @@ export default function PrivacyPage() {
           <p>
             QualiPage의 유료 서비스 및 문의 서비스는
             만 14세 이상 이용자를 대상으로 합니다.
-            ZEROFOUND는 만 14세 미만 아동의 개인정보를
+            제로파운드는 만 14세 미만 아동의 개인정보를
             의도적으로 수집하지 않으며, 해당 정보가 수집된
             사실을 확인한 경우 관련 법령에 따라 필요한
             조치를 취합니다.
@@ -406,7 +406,7 @@ export default function PrivacyPage() {
           <h2>10. 개인정보의 안전성 확보 조치</h2>
 
           <p>
-            ZEROFOUND는 개인정보의 안전한 처리를 위해
+            제로파운드는 개인정보의 안전한 처리를 위해
             다음과 같은 조치를 적용합니다.
           </p>
 
@@ -425,7 +425,7 @@ export default function PrivacyPage() {
           <h2>11. 개인정보 보호책임자</h2>
 
           <p>
-            ZEROFOUND는 개인정보 처리에 관한 업무를 총괄하고
+            제로파운드는 개인정보 처리에 관한 업무를 총괄하고
             이용자의 문의 및 고충을 처리하기 위해 개인정보
             보호책임자를 지정하고 있습니다.
           </p>
