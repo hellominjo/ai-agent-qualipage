@@ -196,7 +196,7 @@ export default function PricingModal({
     if (!applicantName.trim()) {
       setError(
           isCare
-          ? "신청자명 또는 회사명을 입력해 주세요."
+          ? "이름 또는 회사명을 입력해 주세요."
           : "이름을 입력해 주세요."
       );
       return;
@@ -497,7 +497,7 @@ export default function PricingModal({
         <div className={`qp-form-row ${isCare ? "qp-form-row-two" : ""}`}>
         <div className="qp-form-group">
             <label htmlFor="qp-applicant-name">
-            {isCare ? "신청자명 / 회사명" : "이름 / 회사명"}
+            {isCare ? "이름 / 회사명" : "이름 / 회사명"}
             </label>
 
             <div className="qp-input-wrapper">
