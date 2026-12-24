@@ -18,8 +18,8 @@ export default function ReportSample({
 
   const sampleUrl =
     auditType === "vibe"
-      ? "/samples/vibe-report.pdf"
-      : "/samples/website-report.pdf";
+      ? "/reports/vibe-sample.pdf"
+      : "/reports/website-sample.pdf";
 
   useEffect(() => {
     const dialog = dialogRef.current;

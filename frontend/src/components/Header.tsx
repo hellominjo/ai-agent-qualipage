@@ -55,9 +55,9 @@ function HeaderContent() {
     </Link>
 
     <Link
-      href="/samples"
+      href="/ai-report"
       className={`nav-link ${
-        pathname === "/samples" ? "is-active" : ""
+        pathname === "/ai-report" ? "is-active" : ""
       }`}
       onClick={() => setMenuOpen(false)}
     >
