@@ -281,7 +281,7 @@ export default function PricingPage() {
             <span>COMPARE PLANS</span>
             <h2>홈페이지 관리 이용권 안내</h2>
             <p>
-              필요한 관리 기간에 맞춰 이용권을 선택하세요.
+              필요한 기간에 맞춰 이용권을 선택하세요.
             </p>
           </div>
 

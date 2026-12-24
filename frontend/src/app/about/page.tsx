@@ -24,7 +24,7 @@ const features = [
   {
     icon: ScanSearch,
     title: "웹 품질 진단",
-    description: "사이트의 문제를 발견",
+    description: "사이트 문제를 발견",
   },
   {
     icon: LayoutTemplate,
@@ -43,7 +43,7 @@ const auditTypes = [
     icon: Globe,
     title: "웹사이트 진단",
     description:
-      "홈페이지, 쇼핑몰, 랜딩 페이지 등 운영 중인 웹사이트의 품질을 분석합니다.",
+      "홈페이지, 쇼핑몰 등 운영중인 웹사이트의 품질과 UI/UX를 AI로 상세 분석합니다.",
     items: [
       {
         icon: Gauge,
@@ -81,7 +81,7 @@ const auditTypes = [
     icon: Code2,
     title: "바이브 코딩 진단",
     description:
-      "AI 코딩 도구로 제작한 웹사이트 및 웹서비스의 문제를 분석합니다.",
+      "AI 도구로 제작한 사이트의 오류 및 개선사항, 사용자 이용 오류 등을 분석합니다.",
     items: [
       {
         icon: Bug,

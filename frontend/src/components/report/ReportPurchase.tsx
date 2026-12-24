@@ -25,6 +25,9 @@ declare global {
   }
 }
 
+const price = SERVICE_PRICES.open;
+const isFree = price === 0;
+
 export default function ReportPurchase({
   auditType,
   onPayment,
@@ -62,7 +65,7 @@ export default function ReportPurchase({
       return;
     }
 
-    console.log('결제 테스트');    
+    console.log('결제 시작');    
 
     setEmailError("");
     setIsPaying(true);
@@ -103,7 +106,7 @@ export default function ReportPurchase({
         </div> */}
 
         <h2>
-          내 웹사이트를 위한 AI 진단 리포트
+          내 웹사이트를 위한 AI 분석 리포트
         </h2>
 
         <p className="qr-product-description">
@@ -175,29 +178,26 @@ export default function ReportPurchase({
           )}
         </div>
   
-  
         <button
-          type="button"
-          className="qr-payment-button"
-          disabled={isPaying}
-          onClick={handlePayment}
+            type="button"
+            className="qr-payment-button"
+            disabled={isPaying}
+            onClick={handlePayment}
         >
-          {isPaying ? (
-            <>
-              <LoaderCircle
-                size={18}
-                className="qr-spinner"
-              />
-              결제 요청 중...
-            </>
-          ) : (
-            <>
-             <CreditCard
-                size={18}
-              />
-             결제하기
-            </>
-          )}
+            {isPaying ? (
+                <>
+                    <LoaderCircle
+                        size={18}
+                        className="qr-spinner"
+                    />
+                    {isFree ? "리포트 요청 중..." : "결제 요청 중..."}
+                </>
+            ) : (
+                <>
+                    {isFree ? <FileText size={18} /> : <CreditCard size={18} />}
+                    {isFree ? "무료 리포트 받기" : "결제하기"}
+                </>
+            )}
         </button>
 
         <ReportFeatures

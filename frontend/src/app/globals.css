@@ -3654,10 +3654,10 @@ a:focus-visible {
 /* Order Number */
 .qr-order-number {
   margin-top: 10px;
-  font-size: 0.8rem !important;
-  color: #575e6b !important;
+  font-size: 0.85rem !important;
+  color: #4f5050 !important;
   line-height: 1.6;
-  font-weight: 600;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }
 
@@ -5514,8 +5514,34 @@ a:focus-visible {
 }
 
 .qp-contact-submit:disabled {
-  background: #cbd5e1;
+  background: var(--contact-primary);
   cursor: not-allowed;
+}
+
+/* Validation Error */
+.qp-contact .qp-contact-field-error {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #dc2626;
+}
+
+/* Invalid Input */
+.qp-contact input.is-invalid,
+.qp-contact select.is-invalid,
+.qp-contact textarea.is-invalid {
+  border-color: #dc2626;
+}
+
+/* Invalid Focus */
+.qp-contact input.is-invalid:focus,
+.qp-contact select.is-invalid:focus,
+.qp-contact textarea.is-invalid:focus {
+  border-color: #dc2626;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.08);
 }
 
 /* Error */
@@ -5582,7 +5608,7 @@ a:focus-visible {
 
 @media (max-width: 600px) {
   .qp-contact {
-    padding: 40px 10px 64px;
+    padding: 40px 5px 64px;
   }
 
   .qp-contact-form {

@@ -43,7 +43,7 @@ class OrderRequest(BaseModel):
     product_code: ProductCode = "report"
     report_id: UUID | None = None
     email: EmailStr
-    amount: int | None = Field(default=None, gt=0)
+    amount: int | None = Field(default=None, ge=0)
     buyer_name: str | None = Field(
         default=None,
         min_length=1,

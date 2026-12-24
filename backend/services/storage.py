@@ -109,7 +109,7 @@ async def download_image(
 
 async def upload_screenshot(
     audit_id: str,
-    browser: dict,
+    browser: dict | None,
     audit_type: str,
     url: str
 ) -> str | None:
@@ -120,10 +120,21 @@ async def upload_screenshot(
     if audit_type not in {"website", "vibe"}:
         raise ValueError("Invalid audit type")
 
+    if not browser:
+        print(
+            "[STORAGE] Browser result is empty. Upload skipped.",
+            flush=True
+        )
+        return None
+
     screenshot = browser.get("screenshot") or {}
     filename = screenshot.get("filename")
 
     if not filename:
+        print(
+            "[STORAGE] Screenshot filename is missing. Upload skipped.",
+            flush=True
+        )
         return None
 
     # 02. Local Screenshot

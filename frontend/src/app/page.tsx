@@ -13,6 +13,7 @@ import {
   Sparkles,
   Link2,
   XCircle,
+  CheckCircle,
   Info,
 } from "lucide-react";
 
@@ -23,6 +24,7 @@ type Device = "mobile" | "desktop";
 
 const BLOCKED_DOMAINS = [
   "test.com",
+  "abc.com",
   "example.com",
   "example.net",
   "example.org",
@@ -120,6 +122,7 @@ function validateUrl(value: string): string {
 }
 
 export default function Home() {
+
   const router = useRouter();
 
   const [auditType, setAuditType] =
@@ -129,7 +132,10 @@ export default function Home() {
     useState<Device>("mobile");
 
   const [url, setUrl] = useState("");
-  const [loading, setLoading] = useState(false);
+
+  const [loading, setLoading] = useState(false);  
+  const [auditCompleted, setAuditCompleted] = useState(false);
+
   const [urlError, setUrlError] = useState("");
   const [apiError, setApiError] = useState("");
 
@@ -168,6 +174,7 @@ export default function Home() {
 
     // 02. Start Loading
     setLoading(true);
+    setAuditCompleted(false);
 
     try {
       // 03. Create Audit
@@ -185,7 +192,19 @@ export default function Home() {
       }
 
       // 05. Navigate
-      router.push(`/audit/${result.audit_id}`);
+      if (result.audit_id) {
+        setAuditCompleted(true);
+
+        // 완료 메시지 표시 후 결과 페이지 이동
+        await new Promise(resolve => setTimeout(resolve, 800));
+
+        router.push(`/audit/${result.audit_id}`);
+
+        return;
+
+    } else {
+        throw new Error("진단 결과를 확인할 수 없습니다.");
+    }
 
     } catch (err) {
       setApiError(
@@ -194,9 +213,9 @@ export default function Home() {
           : "진단 중 오류가 발생했습니다."
       );
 
-      setLoading(false);
-
-    } 
+    } finally {
+        setLoading(false);
+    }
   };
 
   const clearUrl = () => {
@@ -398,28 +417,33 @@ export default function Home() {
         {/* =========================
             Submit
         ========================= */}
+        {/* 
+        <div>
+            loading: {String(loading)} /
+            auditCompleted: {String(auditCompleted)}
+        </div> */}
 
         <button
-          type="submit"
-          className="audit-submit"
-          disabled={loading}
+            type="submit"
+            className="audit-submit"
+            disabled={loading || auditCompleted}
         >
-
-          {loading ? (
-            <>
-              <LoaderCircle
-                size={18}
-                className="spinner"
-              />
-              웹사이트 진단 중...
-            </>
-          ) : (
-            <>
-              무료 진단 시작
-              <ArrowRight size={18} />
-            </>
-          )}
-
+            {!auditCompleted && !loading ? (
+                <>
+                    무료 진단 시작
+                    <ArrowRight size={18} />
+                </>
+            ) : auditCompleted ? (
+                <>
+                    웹사이트 분석 완료
+                    <CheckCircle size={18} />
+                </>
+            ) : (
+                <>
+                    <LoaderCircle size={18} className="spinner" />
+                    웹사이트 진단 중...
+                </>
+            )}
         </button>
 
         {apiError && (
@@ -451,7 +475,7 @@ export default function Home() {
           <div className="feature-item">
             <ScanSearch size={28} />
             <h3>웹 품질 진단</h3>
-            <p>사이트의 문제를 발견</p>
+            <p>사이트 문제를 발견</p>
           </div>
 
           <div className="feature-item">

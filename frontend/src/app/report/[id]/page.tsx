@@ -153,7 +153,7 @@ function ReportContent() {
  const handlePayment = async (email: string) => {
   if (!report) {
     throw new Error(
-      "리포트 정보를 확인할 수 없습니다."
+      "무료 리포트 정보를 확인할 수 없습니다."
     );
   }
 
@@ -197,12 +197,6 @@ function ReportContent() {
 
     console.log("[SERVICE PRICE]", SERVICE_PRICES.open);
     console.log("[ORDER AMOUNT]", order.amount);
-
-     requestPayment(
-        SERVICE_NAMES.report,
-        order.amount,
-        order.order_id
-      );
 
     // 04. Free Order
     if (
@@ -393,7 +387,7 @@ useEffect(() => {
           />
 
           <h2>
-            리포트 정보를 불러오고 있습니다.
+            리포트 정보를 확인하고 있습니다.
           </h2>
         </div>
       </main>

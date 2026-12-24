@@ -1,6 +1,9 @@
 """Browser-based website inspection."""
 
+import time
+
 import asyncio
+import traceback
 
 from playwright.async_api import async_playwright
 from pathlib import Path
@@ -86,9 +89,13 @@ async def analyze_browser(
 
     async with async_playwright() as p:
 
+        print("[BROWSER] 02. Chromium 실행 시작", flush=True)
+
         browser = await p.chromium.launch(
             headless=True
         )
+
+        print("[BROWSER] 03. Chromium 실행 완료", flush=True)
 
         try:
             options = (
@@ -204,9 +211,10 @@ async def analyze_browser(
 
                     finished_api_requests.add(request)
 
-                except Exception:
-                    # Keep the request as incomplete.
-                    pass
+                except Exception as e:
+                    print(f"[BROWSER ERROR] {type(e).__name__}: {e}")
+                    traceback.print_exc()
+                    return None
 
             # -------------------------
             # Failed Request
@@ -252,11 +260,15 @@ async def analyze_browser(
             # Page Navigation
             # -------------------------
 
+            print("[BROWSER] 04. 페이지 로딩 시작", flush=True)
+
             response = await page.goto(
                 url,
                 wait_until="domcontentloaded",
                 timeout=30000
             )
+
+            print("[BROWSER] 05. 페이지 로딩 완료", flush=True)
 
             await page.wait_for_timeout(2000)
 
@@ -475,9 +487,14 @@ async def analyze_browser(
                 for key in SECURITY_HEADERS
             }
 
+
             # -------------------------
             # Screenshot
             # -------------------------
+
+            start = time.perf_counter()
+
+            print("[BROWSER] 06. Screenshot 생성 시작", flush=True)
 
             device = (
                 "mobile" if mobile else "desktop"
@@ -497,6 +514,8 @@ async def analyze_browser(
                 animations="disabled"
             )
 
+            print(f"[BROWSER] Screenshot: {time.perf_counter() - start:.2f}s")
+            
             # -------------------------
             # API Metrics
             # -------------------------

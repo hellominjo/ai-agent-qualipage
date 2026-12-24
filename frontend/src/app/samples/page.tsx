@@ -41,7 +41,7 @@ const REPORTS = [
     en: "Vibe Coding Audit",
     title: "바이브코딩 진단 리포트",
     description:
-      "AI로 개발한 서비스의 기능, 오류 및 기술적 품질을 분석합니다.",
+      "AI로 만든 서비스의 기능, 오류 및 품질을 분석합니다.",
     features: [
       "바이브 코딩 사이트 종합 분석",
       "기능 동작 및 실행 오류",
@@ -87,13 +87,13 @@ export default function SamplesPage() {
         <h1>
           더 나은 웹사이트를 위한
           <br />
-          <span>AI 진단 리포트를 만나보세요.</span>
+          <span>AI 분석 리포트를 만나보세요.</span>
         </h1>
 
         <p>
-          웹사이트의 품질부터 기능, 오류, 사용성까지
+          사이트의 품질부터 기능, 오류, 사용성까지
           <br />
-          QualiPage의 AI 진단 리포트를 만나 보세요.
+          QualiPage의 AI 분석 리포트를 만나 보세요.
         </p>
       </section>
 

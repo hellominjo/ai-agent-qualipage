@@ -61,7 +61,7 @@ function HeaderContent() {
       }`}
       onClick={() => setMenuOpen(false)}
     >
-      샘플 리포트
+      AI 분석 리포트
     </Link>
   </div>
 
